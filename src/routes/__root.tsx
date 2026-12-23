@@ -84,12 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Milo — going out, sorted (demo)" },
       { name: "description", content: "Demo going-out guide for Indian cities: movies, events, dining, deals and streaming, plus a 3D concert venue map." },
-      { name: "author", content: "Lovable" },
       { property: "og:title", content: "Milo" },
       { property: "og:description", content: "Demo going-out guide for Indian cities: movies, events, dining, deals and streaming, plus a 3D concert venue map." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -136,3 +134,4 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
+
