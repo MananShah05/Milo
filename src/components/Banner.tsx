@@ -36,7 +36,7 @@ export function Banner() {
         decoding="async"
       />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-3 pt-2">
-        <button type="button" aria-label="Collapse event poster" aria-expanded={true} aria-controls={detailsId} onClick={() => setExpanded(false)} className="flex min-h-11 items-center gap-1 rounded-xl bg-card/90 px-2.5 font-display text-xs font-bold tracking-tight backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-ring">
+        <button type="button" aria-label="Collapse event poster" aria-expanded={true} aria-controls={detailsId} onClick={() => setExpanded(false)} className="flex min-h-11 items-center gap-1 rounded-xl bg-card/90 px-3 font-display text-base font-extrabold tracking-tight backdrop-blur-sm focus-visible:ring-2 focus-visible:ring-ring lg:text-lg">
           Mi<span className="text-primary">lo</span><ChevronUp className="size-4" aria-hidden />
         </button>
         <div className="flex min-w-0 items-center gap-1.5">

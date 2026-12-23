@@ -65,7 +65,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh min-w-0 bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
         <div className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 px-3 py-1.5 lg:flex lg:gap-3 lg:px-6 xl:px-8">
-          <Link to="/" className="rounded-md py-2 font-display text-base font-bold tracking-tight focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
+          <Link to="/" className="rounded-md py-1.5 font-display text-xl font-extrabold tracking-tight focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring lg:text-2xl">
             Mi<span className="text-primary">lo</span>
           </Link>
           <div className="flex min-w-0 justify-start"><CityChooser /></div>

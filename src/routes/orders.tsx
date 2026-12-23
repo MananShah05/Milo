@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { CalendarPlus, CircleHelp, Download, MapPin, MonitorPlay, ReceiptText, TicketCheck, XCircle } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import { CONCERT_ID, LISTING_BY_ID, inr, whenLabel } from "@/catalog/data";
+import { LISTING_BY_ID, inr, whenLabel } from "@/catalog/data";
 import { TERMS, refundFor } from "@/catalog/pricing";
 import { Disclosure, Pill, Surface } from "@/components/bits";
 import { Chip } from "@/components/platform/cards";
@@ -257,7 +257,6 @@ function OrdersPage() {
               {showConcert && <ConcertOrders />}
             </ul>
           )}
-          <p className="mt-4 text-xs text-muted-foreground">The original concert is listed as <Link to="/listing/$id" params={{ id: CONCERT_ID }} className="font-semibold text-primary">its own listing</Link> and booked on the concert page.</p>
         </>
       )}
     </Shell>
