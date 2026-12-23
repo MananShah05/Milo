@@ -1,6 +1,6 @@
 // Reads the signed-in person's own rows (the database only returns rows they own) and saves trip preferences.
 import { EVENT_ID, type PassEvent } from "@/account/shared";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/supabase/client";
 import { defaultTrip, type Mode, type Traffic, type TripInput } from "@/sim/journey";
 import type { Pass } from "@/sim/passes";
 import type { PriceBreakdown } from "@/sim/sales";

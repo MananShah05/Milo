@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const session = { access_token: "token-a", user: { id: "user-a" } };
 const getSession = vi.fn(async () => ({ data: { session: session as typeof session | null } }));
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { getSession } } }));
+vi.mock("@/supabase/client", () => ({ supabase: { auth: { getSession } } }));
 
 const { writeSaved } = await import("@/platform/data");
 

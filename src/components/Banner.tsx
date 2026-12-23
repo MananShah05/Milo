@@ -5,7 +5,7 @@ import { useId } from "react";
 import { AccountButton } from "@/components/Account";
 import { useApp } from "@/store";
 import { cn } from "@/lib/utils";
-import banner from "@/assets/artist-banner.jpg.asset.json";
+import banner from "@/assets/artist-banner.jpg";
 import { EVENT } from "@/venue/model";
 
 export function Banner() {
@@ -29,7 +29,7 @@ export function Banner() {
       </header>
     <header id={detailsId} data-testid="event-poster" className={cn("relative h-[164px] shrink-0 overflow-hidden border-b bg-card lg:h-[196px]", expanded === null ? "hidden lg:block" : !expanded && "hidden")}>
       <img
-        src={banner.url}
+        src={banner}
         alt={`${EVENT.artist} singing on stage under mint and lavender lights`}
         className="absolute inset-y-0 left-0 h-full w-[32%] object-cover object-[38%_25%] lg:w-[36%]"
         fetchPriority="high"

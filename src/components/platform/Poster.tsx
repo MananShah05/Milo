@@ -2,12 +2,12 @@
 // while the picture loads or if it fails. No third-party artwork.
 import { useState, type ReactNode } from "react";
 
-import banner from "@/assets/artist-banner.jpg.asset.json";
+import banner from "@/assets/artist-banner.jpg";
 import type { Category, Listing } from "@/catalog/data";
 import { cn } from "@/lib/utils";
 
 const ART = Object.fromEntries(
-  Object.entries(import.meta.glob<{ url: string }>("@/assets/listings/*.asset.json", { eager: true, import: "default" })).map(([path, a]) => [path.split("/").pop()?.replace(".webp.asset.json", "") ?? "", a.url]),
+  Object.entries(import.meta.glob<string>("@/assets/listings/*.webp", { eager: true, import: "default", query: "?url" })).map(([path, url]) => [path.split("/").pop()?.replace(".webp", "") ?? "", url]),
 );
 /** The generated picture for a listing, or undefined when it has none. */
 export const artUrl = (id: string): string | undefined => ART[id];
@@ -110,7 +110,7 @@ export function Poster({ listing, className, eager }: { listing: Listing; classN
   if (listing.kind === "event" && listing.concert) {
     return (
       <div className={cn("relative overflow-hidden bg-card", className)}>
-        <img src={banner.url} alt="" className="absolute inset-0 size-full object-cover object-[10%_22%]" loading={eager ? "eager" : "lazy"} decoding="async" />
+        <img src={banner} alt="" className="absolute inset-0 size-full object-cover object-[10%_22%]" loading={eager ? "eager" : "lazy"} decoding="async" />
       </div>
     );
   }

@@ -7,12 +7,13 @@ import { z } from "zod";
 import { CITIES, LISTING_BY_ID, dayKey, listingDays, startOf, whenLabel } from "@/catalog/data";
 import { soloSlotOpen } from "@/catalog/occurrence";
 import { netBalances, splitPaise, transfersFor } from "@/community/money";
+import { apiKeyFetch, supabaseConfig } from "@/supabase/config";
 import {
   HANDLE_RE, INTERESTS, LANGUAGES, LIMITS, UPI_RE, handleProblem, sharedHints,
   type Budget, type Expense, type ExpenseCategory, type Friend, type Ledger, type MemberStatus, type Message, type OpName, type Ops, type PlanSummary, type Poll, type PollKind, type Relation, type Res, type ThreadInfo,
 } from "@/community/shared";
 
-type Db = typeof import("@/integrations/supabase/client.server").supabaseAdmin;
+type Db = typeof import("@/supabase/admin.server").supabaseAdmin;
 interface Ctx {
   db: Db;
   uid: string;
@@ -712,20 +713,18 @@ export async function runCommunity(db: Db, uid: string, op: unknown, input: unkn
 
 /** The signed-in person's id from their session token, or null. */
 export async function verifyToken(header: string | null): Promise<string | null> {
-  const url = process.env["SUPABASE_URL"];
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  let url: string;
+  let key: string;
+  try {
+    ({ url, publishableKey: key } = supabaseConfig());
+  } catch {
+    return null;
+  }
   const token = header?.startsWith("Bearer ") ? header.slice(7) : "";
-  if (!url || !key || token.split(".").length !== 3) return null;
+  if (token.split(".").length !== 3) return null;
   const client = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
-    global: {
-      fetch: (input, init) => {
-        const headers = new Headers(init?.headers);
-        if (headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
-        headers.set("apikey", key);
-        return fetch(input, { ...init, headers });
-      },
-    },
+    global: { fetch: apiKeyFetch(key) },
   });
   const { data, error } = await client.auth.getClaims(token);
   return error || !data?.claims.sub ? null : data.claims.sub;

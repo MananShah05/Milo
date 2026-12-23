@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 
 import type { Me, OpName, Ops, Res } from "@/community/shared";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/supabase/client";
 import { useApp } from "@/store";
 
 export async function call<K extends OpName>(op: K, input: Ops[K]["in"]): Promise<Res<Ops[K]["out"]>> {

@@ -6,7 +6,7 @@ import { create } from "zustand";
 
 import { loadAccountData, saveDisplayName, savePrefs, type Prefs } from "@/account/data";
 import { accountMessage, type PassEvent } from "@/account/shared";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/supabase/client";
 import { bookTickets, listPassForReturn, settlePass, withdrawPassListing } from "@/lib/account.functions";
 import {
   HISTORY_MS,

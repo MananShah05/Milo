@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccountData } from "@/account/data";
 import type { Pass } from "@/sim/passes";
 
-vi.mock("@/integrations/supabase/client", () => ({ supabase: { auth: { signOut: vi.fn(async () => ({ error: null })) } } }));
+vi.mock("@/supabase/client", () => ({ supabase: { auth: { signOut: vi.fn(async () => ({ error: null })) } } }));
 vi.mock("@/lib/account.functions", () => ({
   bookTickets: vi.fn(),
   listPassForReturn: vi.fn(),

@@ -5,10 +5,10 @@ import { z } from "zod";
 
 import { CITIES, type CityId } from "@/catalog/data";
 import { BENEFIT_LIMITS, MAX_TICKETS, ctxFrom, quote, refundFor, type OrderFacts, type OrderInput } from "@/catalog/pricing";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireSupabaseAuth } from "@/supabase/auth-middleware";
 import type { Json } from "@/integrations/supabase/types";
 
-type Admin = typeof import("@/integrations/supabase/client.server").supabaseAdmin;
+type Admin = typeof import("@/supabase/admin.server").supabaseAdmin;
 
 const id = z.string().min(1).max(40);
 const city = z.enum(CITIES.map((c) => c.id) as [CityId, ...CityId[]]);
@@ -56,7 +56,7 @@ export const placeOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => placeSchema.parse(d))
   .handler(async ({ data, context }): Promise<PlaceResult> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin } = await import("@/supabase/admin.server");
     const input: OrderInput = data.input;
     const now = Date.now();
     const facts = await buyerFacts(supabaseAdmin, context.userId);
@@ -101,7 +101,7 @@ export const cancelOrder = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => orderId.parse(d))
   .handler(async ({ data, context }): Promise<SimpleResult> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin } = await import("@/supabase/admin.server");
     const { data: o, error } = await supabaseAdmin.from("orders").select("kind, status, total, fees, gift_applied, starts_at, redeemed_at, details, benefits")
       .eq("id", data.orderId).eq("user_id", context.userId).maybeSingle();
     if (error) return { ok: false, code: "failed", message: null };
@@ -131,7 +131,7 @@ export const redeemVoucher = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => orderId.parse(d))
   .handler(async ({ data, context }): Promise<SimpleResult> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin } = await import("@/supabase/admin.server");
     const { data: res, error } = await supabaseAdmin.rpc("redeem_order", { p_user: context.userId, p_order: data.orderId });
     if (error) console.error("redeem_order failed", error.message);
     const r = (res ?? {}) as { ok?: boolean; code?: string };
@@ -143,7 +143,7 @@ export const takenSeats = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ showKey: z.string().min(5).max(120) }).parse(d))
   .handler(async ({ data }): Promise<string[]> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin } = await import("@/supabase/admin.server");
     const { data: rows } = await supabaseAdmin.from("order_seats").select("seat").eq("show_key", data.showKey).limit(200);
     return (rows ?? []).map((r) => r.seat);
   });

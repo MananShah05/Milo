@@ -4,7 +4,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { EVENT_ID, type ActionResult } from "@/account/shared";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireSupabaseAuth } from "@/supabase/auth-middleware";
 import { MATCH_DELAY_MS, MAX_PER_BUYER, REFUND_METHOD } from "@/sim/passes";
 import { priceBreakdown } from "@/sim/sales";
 import { EVENT, SECTION_BY_ID } from "@/venue/model";
@@ -25,7 +25,7 @@ export const bookTickets = createServerFn({ method: "POST" })
     if (!section) return { ok: false, code: "section" };
     // The price is worked out here, never taken from the browser.
     const price = priceBreakdown(section.price, data.qty);
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin } = await import("@/supabase/admin.server");
     const { data: res, error } = await supabaseAdmin.rpc("book_tickets", {
       p_user: context.userId,
       p_event: EVENT_ID,
@@ -47,7 +47,7 @@ export const listPassForReturn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => passInput.parse(d))
   .handler(async ({ data, context }): Promise<ActionResult> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin } = await import("@/supabase/admin.server");
     const { data: res, error } = await supabaseAdmin.rpc("list_pass", {
       p_user: context.userId,
       p_pass: data.passId,
@@ -61,7 +61,7 @@ export const withdrawPassListing = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => passInput.parse(d))
   .handler(async ({ data, context }): Promise<ActionResult> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin } = await import("@/supabase/admin.server");
     const { data: res, error } = await supabaseAdmin.rpc("withdraw_pass", { p_user: context.userId, p_pass: data.passId });
     if (error) console.error("withdraw_pass failed", error.message);
     return error ? { ok: false, code: "failed" } : toResult(res);
@@ -72,7 +72,7 @@ export const settlePass = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => passInput.parse(d))
   .handler(async ({ data, context }): Promise<ActionResult> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { supabaseAdmin } = await import("@/supabase/admin.server");
     const { data: res, error } = await supabaseAdmin.rpc("settle_pass", {
       p_user: context.userId,
       p_pass: data.passId,

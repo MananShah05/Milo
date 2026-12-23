@@ -1,7 +1,7 @@
 // Reads the signed-in person's own orders, vouchers, saved items and reviews (the database only returns
 // rows they own) and saves the few things the browser may write itself.
 import type { Line, OrderKind } from "@/catalog/pricing";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/supabase/client";
 
 export interface Order {
   id: string;

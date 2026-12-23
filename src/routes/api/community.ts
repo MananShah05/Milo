@@ -20,7 +20,7 @@ export const Route = createFileRoute("/api/community")({
         } catch {
           return json({ ok: false, error: "That isn't available." }, 400);
         }
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { supabaseAdmin } = await import("@/supabase/admin.server");
         return json(await runCommunity(supabaseAdmin, uid, body.op, body.input));
       },
     },

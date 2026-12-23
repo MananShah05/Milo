@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/supabase/client";
 import { useApp } from "@/store";
 
 // Read before the sign-in library tidies the address bar after an email link.

@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, CalendarDays, Copy, MapPin, Search, SearchX, SlidersHorizontal, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import banner from "@/assets/artist-banner.jpg.asset.json";
+import banner from "@/assets/artist-banner.jpg";
 import { CATEGORIES, CITY_BY_ID, CONCERT_ID, type Category, type Listing } from "@/catalog/data";
 import { COUPONS } from "@/catalog/pricing";
 import { DATE_FILTERS, NO_FILTERS, PRICE_FILTERS, SORTS, inCity, isFiltered, languagesIn, search, type Filters } from "@/catalog/search";
@@ -64,7 +64,7 @@ function Picker({ label, value, options, onChange }: { label: string; value: str
 function Featured() {
   return (
     <Link to="/concert" data-testid="featured-concert" className="group relative mb-8 block overflow-hidden rounded-2xl border bg-card focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
-      <img src={banner.url} alt={`${EVENT.artist} singing on stage under mint and lavender lights`} className="absolute inset-y-0 left-0 h-full w-[34%] object-cover object-[38%_25%] lg:w-[42%]" fetchPriority="high" decoding="async" />
+      <img src={banner} alt={`${EVENT.artist} singing on stage under mint and lavender lights`} className="absolute inset-y-0 left-0 h-full w-[34%] object-cover object-[38%_25%] lg:w-[42%]" fetchPriority="high" decoding="async" />
       <div className="relative grid min-h-[176px] content-center gap-1 p-4 pl-[calc(34%+1rem)] lg:min-h-[240px] lg:gap-1.5 lg:p-8 lg:pl-[calc(42%+2rem)]">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">Featured concert</p>
         <h2 className="font-display text-xl font-bold leading-tight lg:text-4xl">{EVENT.artist}</h2>

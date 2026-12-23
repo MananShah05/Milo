@@ -8,11 +8,10 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { useAccountSync } from "@/account/useAccountSync";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -39,9 +38,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -84,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Milo — going out, sorted (demo)" },
       { name: "description", content: "Demo going-out guide for Indian cities: movies, events, dining, deals and streaming, plus a 3D concert venue map." },
+      { name: "author", content: "Milo" },
       { property: "og:title", content: "Milo" },
       { property: "og:description", content: "Demo going-out guide for Indian cities: movies, events, dining, deals and streaming, plus a 3D concert venue map." },
       { property: "og:type", content: "website" },
@@ -134,4 +131,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

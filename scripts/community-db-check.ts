@@ -1,6 +1,6 @@
 // Checks the Plans rules against the real database with made-up people (no accounts, no emails),
 // then deletes every row it made. Run: bun run scripts/community-db-check.ts
-import { supabaseAdmin as db } from "@/integrations/supabase/client.server";
+import { supabaseAdmin as db } from "@/supabase/admin.server";
 import { LISTINGS, LISTING_BY_ID, cinemasIn, dayKey, listingDays, showsFor, startOf, type Movie } from "@/catalog/data";
 import { runCommunity } from "@/lib/community.server";
 
