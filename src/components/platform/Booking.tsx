@@ -115,7 +115,7 @@ function Step({ n, done, children, innerRef }: { n: number; done: boolean; child
 function ActionBar({ progress, total, note, warn, label, onClick, disabled }: { progress?: string; total: string; note?: string; warn?: string | null; label: string; onClick: () => void; disabled?: boolean }) {
   return (
     <div data-testid="booking-bar" className="fixed inset-x-0 bottom-[calc(60px+env(safe-area-inset-bottom))] z-20 border-t bg-card px-3 py-2 lg:static lg:z-auto lg:mt-4 lg:border-t lg:px-0 lg:pb-0 lg:pt-3">
-      <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+      <div className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <div className="min-w-0">
           {progress && <p className="truncate text-[11px] font-medium text-muted-foreground">{progress}</p>}
           <p data-testid="booking-total" className="truncate font-display text-base font-bold tabular-nums leading-tight">{total}</p>

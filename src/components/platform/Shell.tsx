@@ -64,7 +64,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh min-w-0 bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm">
-        <div className="mx-auto grid max-w-6xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 px-3 py-1.5 lg:flex lg:gap-3">
+        <div className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 px-3 py-1.5 lg:flex lg:gap-3 lg:px-6 xl:px-8">
           <Link to="/" className="rounded-md py-2 font-display text-base font-bold tracking-tight focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
             Mi<span className="text-primary">lo</span>
           </Link>
@@ -83,7 +83,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
         <p data-testid="demo-label" className="bg-warning/12 px-3 py-0.5 text-center text-[11px] font-semibold text-warning lg:hidden">{DEMO_LABEL}</p>
       </header>
-      <main className="mx-auto min-w-0 max-w-6xl px-3 pb-28 pt-3 lg:pb-12 lg:pt-5">{children}</main>
+      <main className="w-full min-w-0 px-3 pb-28 pt-3 lg:px-6 lg:pb-12 lg:pt-5 xl:px-8">{children}</main>
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
         {NAV.map((n) => (
           <Link key={n.to} to={n.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary", "aria-current": "page" }} className={cn(navLink, "min-h-[60px] flex-col py-2 text-[11px] font-semibold")}>

@@ -88,9 +88,9 @@ function Offers() {
         <h2 id="offers-title" className="font-display text-base font-semibold">Offers <Pill tone="warn" className="ml-1 align-middle">Demo</Pill></h2>
         <Link to="/rewards" className="rounded-md px-1 py-2 text-sm font-semibold text-primary hover:underline">Membership and gift vouchers</Link>
       </div>
-      <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+      <ul className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-3 lg:overflow-visible lg:px-0">
         {COUPONS.map((c) => (
-          <li key={c.code} className="grid w-64 shrink-0 gap-1 rounded-xl border bg-card p-3">
+          <li key={c.code} className="grid w-64 shrink-0 gap-1 rounded-xl border bg-card p-3 lg:w-auto lg:shrink">
             <p className="text-sm font-semibold">{c.title}</p>
             <p className="text-xs text-muted-foreground">{c.detail}</p>
             <button type="button" onClick={() => void navigator.clipboard?.writeText(c.code).then(() => setCopied(c.code)).catch(() => setCopied(null))}
@@ -155,7 +155,7 @@ function Discover() {
           <Picker label="Sort" value={f.sort} options={SORTS} onChange={(sort) => set({ sort })} />
         </div>
       </div>
-      <div role="group" aria-label="Category" className="-mx-3 mb-4 flex gap-2 overflow-x-auto px-3 pb-1">
+      <div role="group" aria-label="Category" className="-mx-3 mb-4 flex gap-2 overflow-x-auto px-3 pb-1 lg:mx-0 lg:px-0">
         <Chip active={f.cat === "all"} onClick={() => set({ cat: "all" })}>All</Chip>
         {CATEGORIES.map((c) => <Chip key={c.id} active={f.cat === c.id} onClick={() => set({ cat: c.id })}>{c.label}</Chip>)}
       </div>
@@ -175,7 +175,7 @@ function Discover() {
                     See all{sec.cats.length === 1 ? ` ${items.length}` : ""}
                   </button>
                 </div>
-                <div className="-mx-3 flex gap-3 overflow-x-auto px-3 pb-2">
+                <div className="-mx-3 flex gap-3 overflow-x-auto px-3 pb-2 lg:mx-0 lg:px-0">
                   {items.map((l: Listing) => <ListingCard key={l.id} listing={l} city={city} className="w-[40vw] max-w-[176px] shrink-0 sm:w-44" />)}
                 </div>
               </section>
@@ -194,7 +194,7 @@ function Discover() {
               <Button className="min-h-11" onClick={clear}>Clear search and filters</Button>
             </EmptyState>
           ) : (
-            <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7">
               {results.map((l) => <ListingCard key={l.id} listing={l} city={city} />)}
             </div>
           )}
