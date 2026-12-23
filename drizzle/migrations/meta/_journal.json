@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798011409200,
+      "tag": "0000_accounts_bookings_passes_trip",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798011751807,
+      "tag": "0001_minimum_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798014491466,
+      "tag": "0002_going_out_orders_saved_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798018681956,
+      "tag": "0003_community_plans_friends_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798020411544,
+      "tag": "0004_plans_polls_expenses_solo_profiles_checkins",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798021924367,
+      "tag": "0005_solo_optins_slot_scope",
+      "breakpoints": true
+    }
+  ]
+}
